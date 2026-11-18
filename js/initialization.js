@@ -163,6 +163,22 @@ function initialize(a) {
 		document.addEventListener("pause", handlePause, false);
 		document.addEventListener("backbutton", handlePause, false);
 		document.addEventListener("menubutton", handlePause, false); //menu button on android
+				document.addEventListener("menubutton", handlePause, false); //menu button on android
+
+		// [Round 1 #1] 규칙 안내 화면 '알겠어요!' 버튼 → 안내 닫기
+		$(document).on('click', '#helpCloseBtn', function(e) {
+			e.preventDefault();
+			if ($('#helpScreen').is(':visible')) showHelp();
+		});
+
+		// [Round 1 #1] 처음 접속한 사용자에게만 규칙 안내 화면 자동 표시
+		try {
+			if (!localStorage.getItem('seenHelp')) {
+				localStorage.setItem('seenHelp', '1');
+				showHelp();
+			}
+		} catch (e) {}
+
 
 		setTimeout(function() {
 			if (settings.platform == "mobile") {

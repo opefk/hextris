@@ -362,7 +362,17 @@ function showHelp() {
 		}
 	}
 
-	$("#inst_main_body").html("<div id = 'instructions_head'>HOW TO PLAY</div><p>The goal of Hextris is to stop blocks from leaving the inside of the outer gray hexagon.</p><p>" + (settings.platform != 'mobile' ? 'Press the right and left arrow keys' : 'Tap the left and right sides of the screen') + " to rotate the Hexagon." + (settings.platform != 'mobile' ? ' Press the down arrow to speed up the block falling': '') + " </p><p>Clear blocks and get points by making 3 or more blocks of the same color touch.</p><p>Time left before your combo streak disappears is indicated by <span style='color:#f1c40f;'>the</span> <span style='color:#e74c3c'>colored</span> <span style='color:#3498db'>lines</span> <span style='color:#2ecc71'>on</span> the outer hexagon</p> <hr> <p id = 'afterhr'></p> By <a href='http://loganengstrom.com' target='_blank'>Logan Engstrom</a> & <a href='http://github.com/garrettdreyfus' target='_blank'>Garrett Finucane</a><br>Find Hextris on <a href = 'https://itunes.apple.com/us/app/id903769553?mt=8' target='_blank'>iOS</a> & <a href ='https://play.google.com/store/apps/details?id=com.hextris.hextris' target='_blank'>Android</a><br>More @ the <a href ='http://hextris.github.io/' target='_blank'>Hextris Website</a>");
+		$("#inst_main_body").html(
+		"<div id='instructions_head'>게임 방법</div>" +
+		"<p><b>🎯 목표</b><br>가운데 육각형에 쌓이는 블록이 <b>바깥쪽 회색 육각형 밖으로 넘치지 않게</b> 막는 게임이에요.</p>" +
+		"<p><b>🕹️ 조작</b><br>" + (settings.platform != 'mobile'
+			? "키보드 <b>← → 방향키</b>로 가운데 육각형을 돌려요.<br><b>↓ 방향키</b>를 누르면 블록이 빨리 떨어져요."
+			: "<b>화면 왼쪽 / 오른쪽</b>을 눌러 가운데 육각형을 돌려요.") + "</p>" +
+		"<p><b>⭐ 점수</b><br><b>같은 색</b> 블록이 <b>3개 이상</b> 붙으면 사라지고 점수를 얻어요.</p>" +
+		"<p><b>🔥 콤보</b><br>바깥 육각형의 <span style='color:#f1c40f;'>색</span><span style='color:#e74c3c'>깔</span> <span style='color:#3498db'>선</span>은 콤보가 끊기기까지 <span style='color:#2ecc71'>남은 시간</span>이에요.</p>" +
+		"<div style='text-align:center;'><button id='helpCloseBtn'>알겠어요!</button></div>" +
+		"<hr><p id='afterhr'></p>원작: <a href='https://github.com/Hextris/hextris' target='_blank'>Hextris</a> by <a href='http://loganengstrom.com' target='_blank'>Logan Engstrom</a> & <a href='http://github.com/garrettdreyfus' target='_blank'>Garrett Finucane</a> (GPL v3)"
+	);
 	if (gameState == 1) {
 		pause();
 	}
