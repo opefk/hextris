@@ -15,7 +15,9 @@ function blockDestroyed() {
 }
 
 function waveGen(hex) {
-	this.lastGen = 0;
+	// [Round 1 #3] 첫 블록 등장을 늦춰 시작 안내 문구를 읽을 시간 확보 (단위: ms)
+	var FIRST_BLOCK_DELAY = 2500;
+	this.lastGen = FIRST_BLOCK_DELAY;
 	this.last = 0;
 	this.nextGen = 2700;
 	this.start = 0;
