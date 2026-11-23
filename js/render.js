@@ -68,28 +68,34 @@ function render() {
 function renderBeginningText() {
 	var upperheight = (trueCanvas.height/2) - ((settings.rows * settings.blockHeight) * (2/Math.sqrt(3))) * (5/6);
 	var lowerheight = (trueCanvas.height/2) + ((settings.rows * settings.blockHeight) * (2/Math.sqrt(3))) * (11/16);
-    var text = '';
-    var mob, fontSize;
+    var mob, fontSize, input_text, action_text, score_text, score_text2;
     if(/mobile|Mobile|iOS|Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
         mob = true;
-        input_text = 'Tap the screen\'s left and right'
-        action_text = 'sides to rotate the hexagon'
-        score_text = 'Match 3+ blocks to score'
-        fontSize = 35
+        input_text = '화면 왼쪽·오른쪽을 눌러';
+        action_text = '육각형을 돌려요';
+        score_text = '같은 색 3개 이상 붙이면';
+        score_text2 = '사라지고 점수 획득!';
+        fontSize = 36;
     } else {
-        mob = false
-        input_text = 'Use the right and left arrow keys'
-        action_text = 'to rotate the hexagon'
-        score_text = 'Match 3+ blocks to score!'
-        fontSize = 27
+        mob = false;
+        input_text = '키보드 ← → 방향키로';
+        action_text = '육각형을 돌려요';
+        score_text = '같은 색 3개 이상 붙이면';
+        score_text2 = '사라지고 점수 획득!';
+        fontSize = 32;
     }
-	renderText((trueCanvas.width)/2 + 2 * settings.scale,upperheight-0*settings.scale, fontSize, '#2c3e50', input_text);
-	renderText((trueCanvas.width)/2 + 2 * settings.scale,upperheight+33*settings.scale, fontSize, '#2c3e50', action_text);
+	// [Round 1 #2] 글자가 커져도 줄이 겹치지 않도록 줄 간격을 글자 크기에 비례하게 계산
+	var lineHeight = fontSize * 1.25 * settings.scale;
+	var x = (trueCanvas.width)/2 + 2 * settings.scale;
+	var actionY = upperheight + 33 * settings.scale;
+	renderText(x, actionY - lineHeight, fontSize, '#2c3e50', input_text);
+	renderText(x, actionY, fontSize, '#2c3e50', action_text);
     if (!mob) {
-	    drawKey("",(trueCanvas.width)/2 + 2 * settings.scale-2.5,upperheight+38*settings.scale);
+	    drawKey("", x - 2.5, upperheight + 38 * settings.scale);
     }
 
-	renderText((trueCanvas.width)/2 + 2 * settings.scale,lowerheight,fontSize, '#2c3e50', score_text);
+	renderText(x, lowerheight, fontSize, '#2c3e50', score_text);
+	renderText(x, lowerheight + lineHeight, fontSize, '#2c3e50', score_text2);
 }
 
 function drawKey(key, x, y) {
