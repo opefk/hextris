@@ -70,12 +70,14 @@ function consolidateBlocks(hex,side,index){
 		hex.comboMultiplier += 1;
 		hex.lastCombo = now;
 		var coords = findCenterOfBlocks(deletedBlocks);
-		hex.texts.push(new Text(coords['x'],coords['y'],"x "+hex.comboMultiplier.toString(),"bold Q","#fff",fadeUpAndOut));
+		hex.texts.push(new Text(coords['x'],coords['y'],"콤보 x "+hex.comboMultiplier.toString(),"bold Q","#fff",fadeUpAndOut));
 	}
 	else{
 		settings.comboTime = 240;
 		hex.lastCombo = now;
 		hex.comboMultiplier = 1;
+		// [Round 2 #7] 콤보 선이 새로 생길 때 의미 안내
+		hex.texts.push(new Text(hex.x, hex.y + 70 * settings.scale, "콤보 기회!", "bold Q", deletedBlocks[0].color, fadeUpAndOut));
 	}
 	var adder = deleting.length * deleting.length * hex.comboMultiplier;
 	hex.texts.push(new Text(hex.x,hex.y,"+ "+adder.toString(),"bold Q ",deletedBlocks[0].color,fadeUpAndOut));

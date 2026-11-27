@@ -369,7 +369,12 @@ function showHelp() {
 			? "키보드 <b>← → 방향키</b>로 가운데 육각형을 돌려요.<br><b>↓ 방향키</b>를 누르면 블록이 빨리 떨어져요."
 			: "<b>화면 왼쪽 / 오른쪽</b>을 눌러 가운데 육각형을 돌려요.") + "</p>" +
 		"<p><b>⭐ 점수</b><br><b>같은 색</b> 블록이 <b>3개 이상</b> 붙으면 사라지고 점수를 얻어요.</p>" +
-		"<p><b>🔥 콤보</b><br>바깥 육각형의 <span style='color:#f1c40f;'>색</span><span style='color:#e74c3c'>깔</span> <span style='color:#3498db'>선</span>은 콤보가 끊기기까지 <span style='color:#2ecc71'>남은 시간</span>이에요.</p>" +
+		"<p><b>🔥 콤보</b><br>블록을 없애면 바깥 육각형에 <b>색깔 선</b>이 생겨요.<br>선이 <b>다 사라지기 전에</b> 또 없애면 콤보! 점수가 <b>2배, 3배</b>로 늘어요.</p>" +
+		"<div style='text-align:center;'><svg width='120' height='104' viewBox='0 0 120 104'>" +
+			"<polygon points='110,52 85,8.7 35,8.7 10,52 35,95.3 85,95.3' fill='#bdc3c7'/>" +
+			"<polygon points='78,52 69,36.4 51,36.4 42,52 51,67.6 69,67.6' fill='#2c3e50'/>" +
+			"<polyline points='10,52 35,95.3 85,95.3 110,52' fill='none' stroke='#2ecc71' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/>" +
+		"</svg></div>" +
 		"<div style='text-align:center;'><button id='helpCloseBtn'>알겠어요!</button></div>" +
 		"<hr><p id='afterhr'></p>원작: <a href='https://github.com/Hextris/hextris' target='_blank'>Hextris</a> by <a href='http://loganengstrom.com' target='_blank'>Logan Engstrom</a> & <a href='http://github.com/garrettdreyfus' target='_blank'>Garrett Finucane</a> (GPL v3)"
 	);
