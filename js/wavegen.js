@@ -1,3 +1,14 @@
+// [Round 2 #5] 첫 블록 등장까지 남은 초 (카운트다운 표시용, 표시하지 않을 때는 0)
+var COUNTDOWN_SECONDS = 3;
+function getFirstBlockCountdown() {
+	if (gameState !== 1 || !waveone || waveone.firstBlockSpawned !== false) return 0;
+	var frameMs = (settings.platform == 'mobile' ? 14 : 16.6667);
+	var remainingFrames = (waveone.lastGen + waveone.nextGen - waveone.dt) / frameMs;
+	var remainingSec = remainingFrames / 60;
+	if (remainingSec <= 0 || remainingSec > COUNTDOWN_SECONDS) return 0;
+	return Math.ceil(remainingSec);
+}
+
 function blockDestroyed() {
 	if (waveone.nextGen > 1350) {
 		waveone.nextGen -= 30 * settings.creationSpeedModifier;
@@ -18,6 +29,8 @@ function waveGen(hex) {
 	// [Round 1 #3] 첫 블록 등장을 늦춰 시작 안내 문구를 읽을 시간 확보 (단위: ms)
 	var FIRST_BLOCK_DELAY = 2500;
 	this.lastGen = FIRST_BLOCK_DELAY;
+	// [Round 2 #5] 첫 블록 생성 여부 (카운트다운 표시용)
+	this.firstBlockSpawned = false;
 	this.last = 0;
 	this.nextGen = 2700;
 	this.start = 0;
@@ -41,6 +54,7 @@ function waveGen(hex) {
 		if (this.dt - this.lastGen > this.nextGen) {
 			this.ct++;
 			this.lastGen = this.dt;
+			this.firstBlockSpawned = true;
 			var fv = randInt(0, MainHex.sides);
 			addNewBlock(fv, colors[randInt(0, colors.length)], 1.6 + (this.difficulty / 15) * 3);
 			var lim = 5;
