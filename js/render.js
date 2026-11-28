@@ -32,6 +32,11 @@ function render() {
 		drawScoreboard();
 	}
 
+	// [Round 2 #6] 다음 블록 미리보기
+	if (gameState === 1 && waveone && waveone.usesColorQueue) {
+		drawNextBlockPreview();
+	}
+
 	for (i = 0; i < MainHex.texts.length; i++) {
 		var alive = MainHex.texts[i].draw();
 		if(!alive){
@@ -120,4 +125,12 @@ function drawKey(key, x, y) {
 			drawKey("right", x + 5, y);
 	}
 	ctx.restore();
+}
+
+// [Round 2 #6] 화면 오른쪽 위에 다음 블록 색 표시
+function drawNextBlockPreview() {
+	var x = trueCanvas.width - 50 * settings.scale;
+	var y = 60 * settings.scale;
+	renderText(x, y - 32 * settings.scale, 16, '#7f8c8d', '다음');
+	drawPolygon(x, y, 6, 18 * settings.scale, 30, peekNextColor(), 0, 'rgba(0,0,0,0)');
 }

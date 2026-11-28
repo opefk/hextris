@@ -1,3 +1,15 @@
+// [Round 2 #6] 다음 블록 색 대기열 (미리보기 표시용)
+var upcomingColors = [];
+function peekNextColor() {
+	if (upcomingColors.length === 0) upcomingColors.push(colors[randInt(0, colors.length)]);
+	return upcomingColors[0];
+}
+function takeNextColor() {
+	var c = peekNextColor();
+	upcomingColors.shift();
+	return c;
+}
+
 // [Round 2 #5] 첫 블록 등장까지 남은 초 (카운트다운 표시용, 표시하지 않을 때는 0)
 var COUNTDOWN_SECONDS = 3;
 function getFirstBlockCountdown() {
@@ -31,6 +43,8 @@ function waveGen(hex) {
 	this.lastGen = FIRST_BLOCK_DELAY;
 	// [Round 2 #5] 첫 블록 생성 여부 (카운트다운 표시용)
 	this.firstBlockSpawned = false;
+	// [Round 2 #6] 색 대기열 사용 여부 (예전 저장 게임에서는 미리보기 숨김)
+	this.usesColorQueue = true;
 	this.last = 0;
 	this.nextGen = 2700;
 	this.start = 0;
@@ -56,7 +70,7 @@ function waveGen(hex) {
 			this.lastGen = this.dt;
 			this.firstBlockSpawned = true;
 			var fv = randInt(0, MainHex.sides);
-			addNewBlock(fv, colors[randInt(0, colors.length)], 1.6 + (this.difficulty / 15) * 3);
+			addNewBlock(fv, takeNextColor(), 1.6 + (this.difficulty / 15) * 3);
 			var lim = 5;
 			if (this.ct > lim) {
 				var nextPattern = randInt(0, 3 + 21);
@@ -104,14 +118,14 @@ function waveGen(hex) {
 
 			var colorList = [];
 			nextLoop: for (var i = 0; i < numColors; i++) {
-				var q = randInt(0, colors.length);
+				var qc = takeNextColor();
 				for (var j in colorList) {
-					if (colorList[j] == colors[q]) {
+					if (colorList[j] == qc) {
 						i--;
 						continue nextLoop;
 					}
 				}
-				colorList.push(colors[q]);
+				colorList.push(qc);
 			}
 
 			for (var i = 0; i < MainHex.sides; i++) {
@@ -127,10 +141,10 @@ function waveGen(hex) {
 	this.halfCircleGeneration = function() {
 		if (this.dt - this.lastGen > (this.nextGen + 500) / 2) {
 			var numColors = randInt(1, 3);
-			var c = colors[randInt(0, colors.length)];
+			var c = takeNextColor();
 			var colorList = [c, c, c];
 			if (numColors == 2) {
-				colorList = [c, colors[randInt(0, colors.length)], c];
+				colorList = [c, takeNextColor(), c];
 			}
 
 			var d = randInt(0, 6);
@@ -146,10 +160,10 @@ function waveGen(hex) {
 
 	this.crosswiseGeneration = function() {
 		if (this.dt - this.lastGen > this.nextGen) {
-			var ri = randInt(0, colors.length);
+			var rc = takeNextColor();
 			var i = randInt(0, colors.length);
-			addNewBlock(i, colors[ri], 0.6 + (this.difficulty / 15) * 3);
-			addNewBlock((i + 3) % MainHex.sides, colors[ri], 0.6 + (this.difficulty / 15) * 3);
+			addNewBlock(i, rc, 0.6 + (this.difficulty / 15) * 3);
+			addNewBlock((i + 3) % MainHex.sides, rc, 0.6 + (this.difficulty / 15) * 3);
 			this.ct += 1.5;
 			this.lastGen = this.dt;
 			this.shouldChangePattern();
@@ -160,9 +174,9 @@ function waveGen(hex) {
 		var dir = randInt(0, 2);
 		if (this.dt - this.lastGen > this.nextGen * (2 / 3)) {
 			if (dir) {
-				addNewBlock(5 - (this.ct % MainHex.sides), colors[randInt(0, colors.length)], 1.5 + (this.difficulty / 15) * (3 / 2));
+				addNewBlock(5 - (this.ct % MainHex.sides), takeNextColor(), 1.5 + (this.difficulty / 15) * (3 / 2));
 			} else {
-				addNewBlock(this.ct % MainHex.sides, colors[randInt(0, colors.length)], 1.5 + (this.difficulty / 15) * (3 / 2));
+				addNewBlock(this.ct % MainHex.sides, takeNextColor(), 1.5 + (this.difficulty / 15) * (3 / 2));
 			}
 			this.ct += 1;
 			this.lastGen = this.dt;
@@ -173,8 +187,8 @@ function waveGen(hex) {
 	this.doubleGeneration = function() {
 		if (this.dt - this.lastGen > this.nextGen) {
 			var i = randInt(0, colors.length);
-			addNewBlock(i, colors[randInt(0, colors.length)], 1.5 + (this.difficulty / 15) * 3);
-			addNewBlock((i + 1) % MainHex.sides, colors[randInt(0, colors.length)], 1.5 + (this.difficulty / 15) * 3);
+			addNewBlock(i, takeNextColor(), 1.5 + (this.difficulty / 15) * 3);
+			addNewBlock((i + 1) % MainHex.sides, takeNextColor(), 1.5 + (this.difficulty / 15) * 3);
 			this.ct += 2;
 			this.lastGen = this.dt;
 			this.shouldChangePattern();
