@@ -170,6 +170,12 @@ function initialize(a) {
 			e.preventDefault();
 			if ($('#helpScreen').is(':visible')) showHelp();
 		});
+		// [Round 2 #4] 회전 방향 토글 버튼
+		$(document).on('click', '#rotateDirBtn', function(e) {
+			e.preventDefault();
+			try { localStorage.setItem('rotateReverse', isRotateReversed() ? '0' : '1'); } catch (err) {}
+			$('#rotateDirBtn').text(rotateDirLabel());
+		});
 
 		// [Round 1 #1] 처음 접속한 사용자에게만 규칙 안내 화면 자동 표시
 		try {

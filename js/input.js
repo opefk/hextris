@@ -1,9 +1,16 @@
+// [Round 2 #4] 회전 입력 처리 (회전 방향 설정 반영)
+// Hex.rotate()는 저장된 게임(saveState)에서 예전 코드로 복원될 수 있어 입력 단계에서 방향을 뒤집음
+function rotateByInput(steps) {
+	if (isRotateReversed()) steps = -steps;
+	MainHex.rotate(steps);
+}
+
 function addKeyListeners() {
 	keypress.register_combo({
 		keys: "left",
 		on_keydown: function() {
 			if (MainHex && gameState !== 0) {
-				MainHex.rotate(1);
+				rotateByInput(1);
 			}
 		}
 	});
@@ -12,7 +19,7 @@ function addKeyListeners() {
 		keys: "right",
 		on_keydown: function() {
 			if (MainHex && gameState !== 0){
-				MainHex.rotate(-1);
+				rotateByInput(-1);
 			}
 		}
 	});
@@ -43,7 +50,7 @@ function addKeyListeners() {
 		keys: "a",
 		on_keydown: function() {
 			if (MainHex && gameState !== 0) {
-				MainHex.rotate(1);
+				rotateByInput(1);
 			}
 		}
 	});
@@ -52,7 +59,7 @@ function addKeyListeners() {
 		keys: "d",
 		on_keydown: function() {
 			if (MainHex && gameState !== 0){
-				MainHex.rotate(-1);
+				rotateByInput(-1);
 			}
 		}
 	});
@@ -227,10 +234,10 @@ function handleClickTap(x,y) {
 	}
 
 	if (x < window.innerWidth/2) {
-		MainHex.rotate(1);
+		rotateByInput(1);
 	}
 	if (x > window.innerWidth/2) {
-		MainHex.rotate(-1);
+		rotateByInput(-1);
 	}
 }
 

@@ -349,6 +349,15 @@ function checkGameOver() {
 	return false;
 }
 
+// [Round 2 #4] 회전 방향 설정 (localStorage 'rotateReverse' = '1'이면 반대 방향)
+function isRotateReversed() {
+	try { return localStorage.getItem('rotateReverse') === '1'; } catch (e) { return false; }
+}
+function rotateDirLabel() {
+	var left = settings.platform != 'mobile' ? '← 키' : '왼쪽 터치';
+	return '회전 방향: ' + left + ' = ' + (isRotateReversed() ? '시계 방향 ↻' : '반시계 방향 ↺');
+}
+
 function showHelp() {
 	if ($('#openSideBar').attr('src') == './images/btn_back.svg') {
 		$('#openSideBar').attr('src', './images/btn_help.svg');
@@ -375,6 +384,7 @@ function showHelp() {
 			"<polygon points='78,52 69,36.4 51,36.4 42,52 51,67.6 69,67.6' fill='#2c3e50'/>" +
 			"<polyline points='10,52 35,95.3 85,95.3 110,52' fill='none' stroke='#2ecc71' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/>" +
 		"</svg></div>" +
+		"<div style='text-align:center;'><button id='rotateDirBtn'>" + rotateDirLabel() + "</button></div>" +
 		"<div style='text-align:center;'><button id='helpCloseBtn'>알겠어요!</button></div>" +
 		"<hr><p id='afterhr'></p>원작: <a href='https://github.com/Hextris/hextris' target='_blank'>Hextris</a> by <a href='http://loganengstrom.com' target='_blank'>Logan Engstrom</a> & <a href='http://github.com/garrettdreyfus' target='_blank'>Garrett Finucane</a> (GPL v3)"
 	);
