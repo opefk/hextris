@@ -37,6 +37,11 @@ function render() {
 		drawNextBlockPreview();
 	}
 
+		// [Round 3 #8] 회전 방향 화살표
+	if (gameState === 1) {
+		drawRotateIndicator();
+	}
+
 	for (i = 0; i < MainHex.texts.length; i++) {
 		var alive = MainHex.texts[i].draw();
 		if(!alive){
@@ -128,9 +133,47 @@ function drawKey(key, x, y) {
 }
 
 // [Round 2 #6] 화면 오른쪽 위에 다음 블록 색 표시
+// [Round 3 #9] 모바일은 화면 너비 기준 scale이 작아 미리보기가 작게 보여 크기 확대
 function drawNextBlockPreview() {
-	var x = trueCanvas.width - 50 * settings.scale;
-	var y = 60 * settings.scale;
-	renderText(x, y - 32 * settings.scale, 16, '#7f8c8d', '다음');
-	drawPolygon(x, y, 6, 18 * settings.scale, 30, peekNextColor(), 0, 'rgba(0,0,0,0)');
+	var k = (settings.platform == 'mobile') ? 1.8 : 1;
+	var x = trueCanvas.width - 50 * settings.scale * k;
+	var y = 60 * settings.scale * k;
+	renderText(x, y - 32 * settings.scale * k, 16 * k, '#7f8c8d', '다음');
+	drawPolygon(x, y, 6, 18 * settings.scale * k, 30, peekNextColor(), 0, 'rgba(0,0,0,0)');
+}
+
+// [Round 3 #8] 회전할 때 바깥 육각형 위쪽에 회전 방향 화살표를 잠깐 표시
+var ROTATE_INDICATOR_MS = 400;
+function drawRotateIndicator() {
+	var elapsed = Date.now() - rotateIndicator.time;
+	if (rotateIndicator.dir === 0 || elapsed > ROTATE_INDICATOR_MS) return;
+
+	var cx = trueCanvas.width / 2;
+	var cy = trueCanvas.height / 2;
+	var r = (settings.rows * settings.blockHeight) * (2 / Math.sqrt(3)) + settings.hexWidth + 25 * settings.scale;
+	var ccw = rotateIndicator.dir > 0;
+	var start = -Math.PI / 2;
+	var end = ccw ? start - Math.PI / 3 : start + Math.PI / 3;
+
+	ctx.save();
+	ctx.globalAlpha = 1 - elapsed / ROTATE_INDICATOR_MS;
+	ctx.strokeStyle = '#2c3e50';
+	ctx.fillStyle = '#2c3e50';
+	ctx.lineWidth = 6 * settings.scale;
+	ctx.lineCap = 'round';
+	ctx.beginPath();
+	ctx.arc(cx, cy, r, start, end, ccw);
+	ctx.stroke();
+
+	var ex = cx + r * Math.cos(end);
+	var ey = cy + r * Math.sin(end);
+	var dirAngle = end + (ccw ? -Math.PI / 2 : Math.PI / 2);
+	var s = 14 * settings.scale;
+	ctx.beginPath();
+	ctx.moveTo(ex + s * Math.cos(dirAngle), ey + s * Math.sin(dirAngle));
+	ctx.lineTo(ex + s * Math.cos(dirAngle + 2.5), ey + s * Math.sin(dirAngle + 2.5));
+	ctx.lineTo(ex + s * Math.cos(dirAngle - 2.5), ey + s * Math.sin(dirAngle - 2.5));
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
 }

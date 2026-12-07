@@ -2,7 +2,17 @@
 // Hex.rotate()는 저장된 게임(saveState)에서 예전 코드로 복원될 수 있어 입력 단계에서 방향을 뒤집음
 function rotateByInput(steps) {
 	if (isRotateReversed()) steps = -steps;
+	var beforeAngle = MainHex.targetAngle;
 	MainHex.rotate(steps);
+	// [Round 3 #8] 실제로 회전했을 때만 방향 표시 (입력 제한·게임 상태로 무시된 경우 제외)
+	if (MainHex.targetAngle !== beforeAngle) showRotateIndicator(steps);
+}
+
+// [Round 3 #8] 회전 방향 표시 상태 (saveState에 저장되지 않도록 MainHex가 아닌 전역 변수로 관리)
+var rotateIndicator = { dir: 0, time: 0 };
+function showRotateIndicator(steps) {
+	rotateIndicator.dir = steps > 0 ? 1 : -1;
+	rotateIndicator.time = Date.now();
 }
 
 function addKeyListeners() {
