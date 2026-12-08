@@ -9,11 +9,43 @@ function rotateByInput(steps) {
 }
 
 // [Round 3 #8] 회전 방향 표시 상태 (saveState에 저장되지 않도록 MainHex가 아닌 전역 변수로 관리)
-var rotateIndicator = { dir: 0, time: 0 };
+// [Round 4 #11] 게임마다 처음 ROTATE_INDICATOR_LIMIT번 회전할 때만 표시 (방향을 익히는 용도)
+var ROTATE_INDICATOR_LIMIT = 8;
+var rotateIndicator = { dir: 0, time: 0, count: 0, hex: null };
 function showRotateIndicator(steps) {
+	if (rotateIndicator.hex !== MainHex) {
+		rotateIndicator.hex = MainHex;
+		rotateIndicator.count = 0;
+	}
+	if (rotateIndicator.count >= ROTATE_INDICATOR_LIMIT) return;
+	rotateIndicator.count++;
 	rotateIndicator.dir = steps > 0 ? 1 : -1;
 	rotateIndicator.time = Date.now();
 }
+
+// [Round 4 #10] 모바일 빠르게 내리기: 가운데 육각형을 누르고 있는 동안 블록 속도 4배 (PC ↓ 키와 동일)
+// 가운데 육각형은 게임 중 회전하므로 육각형 대신 원으로 판정, 손가락으로 누르기 쉽게 범위를 1.3배로 넓힘
+var FAST_DROP_TOUCH_MARGIN = 1.3;
+var touchFastDrop = false;
+function isInsideCenterHex(x, y) {
+	var dx = x - trueCanvas.width / 2;
+	var dy = y - trueCanvas.height / 2;
+	return Math.sqrt(dx * dx + dy * dy) <= settings.hexWidth * FAST_DROP_TOUCH_MARGIN;
+}
+function startFastDrop() {
+	if (settings.speedUpKeyHeld) return;
+	settings.speedUpKeyHeld = true;
+	touchFastDrop = true;
+	window.rush *= 4;
+}
+function endFastDrop() {
+	if (!touchFastDrop) return;
+	touchFastDrop = false;
+	settings.speedUpKeyHeld = false;
+	window.rush /= 4;
+}
+document.addEventListener('touchend', endFastDrop, false);
+document.addEventListener('touchcancel', endFastDrop, false);
 
 function addKeyListeners() {
 	keypress.register_combo({
@@ -242,7 +274,11 @@ function handleClickTap(x,y) {
 	if (!MainHex || gameState === 0 || gameState==-1) {
 		return;
 	}
-
+	// [Round 4 #10] 모바일: 가운데 육각형을 누르면 회전 대신 빠르게 내리기
+	if (settings.platform == 'mobile' && isInsideCenterHex(x, y)) {
+		startFastDrop();
+		return;
+	}
 	if (x < window.innerWidth/2) {
 		rotateByInput(1);
 	}
