@@ -249,22 +249,31 @@ button:focus {
 }
 
 @media only screen and (max-device-width:480px) {
+	/* [Round 5 #12] 게임 방법 화면: 내용이 화면보다 길면 위아래가 잘리던 문제 → 안내 화면 안에서 스크롤 */
 	#helpScreen {
 		position:fixed;
-		top:2px;
-		padding-top:20px;
+		top:0;
+		padding-top:0;
 		margin:0;
 		width:100%;
 		height:100%;
+		box-sizing:border-box;
+		overflow-y:auto;
+		-webkit-overflow-scrolling:touch;
 		font-size:13px;
 		text-align:center;
 	}
 	#inst_main_body {
 		width:calc(100% - 70px);
-		transform:translate(-50%, -50%);
-		-webkit-transform:translate(-50%, -50%);
-		-moz-transform:translate(-50%, -50%);
-		-ms-transform:translate(-50%, -50%);
+		position:relative;
+		top:auto;
+		left:auto;
+		margin:0 auto;
+		padding:76px 0 120px;
+		transform:none;
+		-webkit-transform:none;
+		-moz-transform:none;
+		-ms-transform:none;
 	}
 	#instructions_head {
 		padding-left:0%;
