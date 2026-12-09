@@ -100,11 +100,11 @@ function toggleClass(element, active) {
 
 function showText(text) {
 	var messages = {
-		'paused': "<div class='centeredHeader unselectable'>Game Paused</div>",
-		'pausedAndroid': "<div class='centeredHeader unselectable'>Game Paused</div><div class='unselectable centeredSubHeader' style='position:absolute;margin-left:-150px;left:50%;margin-top:20px;width:300px;font-size:16px;'><a href = 'https://play.google.com/store/apps/details?id=com.hextris.hextrisadfree' target='_blank'Want to support the developers? Don't like ads? Tap for Hextris ad-free!</a></div>",
-		'pausediOS': "<div class='centeredHeader unselectable'>Game Paused</div><div class='unselectable centeredSubHeader' style='position:absolute;margin-left:-150px;left:50%;margin-top:20px;width:300px;font-size:16px;'><a href = 'https://itunes.apple.com/us/app/hextris-ad-free/id912895524?mt=8' target='_blank'>Want to support the developers? Don't like ads? Tap for Hextris ad-free!</a></div>",
-		'pausedOther': "<div class='centeredHeader unselectable'>Game Paused</div><div class='unselectable centeredSubHeader' style='margin-top:10px;position:absolute;left:50%;margin-left:-190px;max-width:380px;font-size:18px;'><a href = 'http://hextris.github.io/' target='_blank'>Want to support the developers? Click here to buy one of the ad-free mobile versions!</a></div>",
-		'start': "<div class='centeredHeader unselectable' style='line-height:80px;'>Press enter to start</div>"
+		// [Round 5 #14] 일시정지 화면 한글화, 원작 유료 앱 홍보 문구·링크 제거 (기기별 문구 통일)
+		'paused': "<div class='centeredHeader unselectable'>일시정지</div><div class='unselectable centeredSubHeader' style='margin-top:10px;font-size:18px;'>▶ 버튼을 누르면 이어서 해요</div>",
+		'pausedAndroid': "<div class='centeredHeader unselectable'>일시정지</div><div class='unselectable centeredSubHeader' style='margin-top:10px;font-size:18px;'>▶ 버튼을 누르면 이어서 해요</div>",
+		'pausediOS': "<div class='centeredHeader unselectable'>일시정지</div><div class='unselectable centeredSubHeader' style='margin-top:10px;font-size:18px;'>▶ 버튼을 누르면 이어서 해요</div>",
+		'pausedOther': "<div class='centeredHeader unselectable'>일시정지</div><div class='unselectable centeredSubHeader' style='margin-top:10px;font-size:18px;'>▶ 버튼을 누르면 이어서 해요</div>",
 	};
 
 	if (text == 'paused') {
