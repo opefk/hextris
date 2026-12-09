@@ -74,6 +74,7 @@ function waveGen(hex) {
 			var lim = 5;
 			if (this.ct > lim) {
 				var nextPattern = randInt(0, 3 + 21);
+				// [Round 5 #13] 6방향 동시(circle) 3/24 → 1/24, 3방향 동시(halfCircle) 3/24 → 2/24로 줄이고 나머지는 1개씩(random) 유지
 				if (nextPattern > 15) {
 					this.ct = 0;
 					this.currentFunction = this.doubleGeneration;
@@ -83,10 +84,10 @@ function waveGen(hex) {
 				} else if (nextPattern > 7) {
 					this.ct = 0;
 					this.currentFunction = this.spiralGeneration;
-				} else if (nextPattern > 4) {
+				} else if (nextPattern > 6) {
 					this.ct = 0;
 					this.currentFunction = this.circleGeneration;
-				} else if (nextPattern > 1) {
+				} else if (nextPattern > 4) {
 					this.ct = 0;
 					this.currentFunction = this.halfCircleGeneration;
 				}
@@ -213,6 +214,10 @@ function waveGen(hex) {
 					break;
 				case 2:
 					this.currentFunction = this.crosswiseGeneration;
+					break;
+				// [Round 5 #13] 원래는 3이 나오면 패턴이 그대로 유지돼 circle이 연속으로 나왔음 → random으로 복귀
+				default:
+					this.setRandom();
 					break;
 			}
 		} else if (this.ct > 8) {
