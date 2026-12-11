@@ -152,6 +152,10 @@ function gameOverDisplay() {
 	var c = document.getElementById("canvas");
 	c.className = "blur";
 	updateHighScores();
+	// [Round 6 #19] 신기록 알림 + 이번 판 통계
+	$("#gameOverBox").text(window.isNewRecord ? "🎉 새 최고 기록!" : "게임 오버");
+	var st = getGameStats();
+	$("#gameStats").text("최대 콤보 x" + st.maxCombo + " · 없앤 블록 " + st.cleared + "개");
 	if (highscores.length === 0 ){
 		$("#currentHighScore").text(0);
 	}
@@ -168,9 +172,10 @@ function gameOverDisplay() {
 
 function updateHighScores (){
     $("#cScore").text(score);
-    $("#1place").text(highscores[0]);
-    $("#2place").text(highscores[1]);
-    $("#3place").text(highscores[2]);
+    // [Round 6 #19] 기록이 없는 칸은 0 대신 - 로 표시
+    $("#1place").text(highscores[0] !== undefined ? highscores[0] : "-");
+    $("#2place").text(highscores[1] !== undefined ? highscores[1] : "-");
+    $("#3place").text(highscores[2] !== undefined ? highscores[2] : "-");
 }
 
 var pausable = true;

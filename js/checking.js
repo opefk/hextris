@@ -82,5 +82,9 @@ function consolidateBlocks(hex,side,index){
 	var adder = deleting.length * deleting.length * hex.comboMultiplier;
 	hex.texts.push(new Text(hex.x,hex.y,"+ "+adder.toString(),"bold Q ",deletedBlocks[0].color,fadeUpAndOut));
 		hex.lastColorScored = deletedBlocks[0].color;
+	// [Round 6 #19] 게임오버 통계용: 없앤 블록 수, 최대 콤보
+	var st = getGameStats();
+	st.cleared += deleting.length;
+	if (hex.comboMultiplier > st.maxCombo) st.maxCombo = hex.comboMultiplier;
 	score += adder;
 }

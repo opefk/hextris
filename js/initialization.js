@@ -27,6 +27,9 @@ function initialize(a) {
 		"rgb(46,204,113)": "rgb(150,227,183)"
 	};
 
+	// [Round 6 #18] 저장된 색약 모드 설정 적용
+	applyColorMode();
+
 	window.hexagonBackgroundColor = 'rgb(236, 240, 241)';
 	window.hexagonBackgroundColorClear = 'rgba(236, 240, 241, 0.5)';
 	window.centerBlue = 'rgb(44,62,80)';
@@ -175,6 +178,13 @@ function initialize(a) {
 			e.preventDefault();
 			try { localStorage.setItem('rotateReverse', isRotateReversed() ? '0' : '1'); } catch (err) {}
 			$('#rotateDirBtn').text(rotateDirLabel());
+		});
+		// [Round 6 #18] 색약 모드 토글 버튼
+		$(document).on('click', '#colorModeBtn', function(e) {
+			e.preventDefault();
+			try { localStorage.setItem('colorBlind', isColorBlind() ? '0' : '1'); } catch (err) {}
+			applyColorMode();
+			$('#colorModeBtn').text(colorModeLabel());
 		});
 
 		// [Round 1 #1] 처음 접속한 사용자에게만 규칙 안내 화면 자동 표시
